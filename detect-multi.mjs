@@ -7,12 +7,10 @@ const set=s=>new Set(s.split(/\s+/u));
 const GRAM={
  en:set('i you we they he she it my your our their his her the a an of to from in at for with without and or but if then because please this that these those have has had am are is was were be been do does did will would can could should must might may not how why who when where what which yes no so later today tomorrow yesterday now here there'),
  et:set('ma mina sa sina ta tema te teie nad nemad meie meiega neil meil minu sinu nende enda ei ja et aga või kui kas mis kes kus kust kuhu miks millal pole mitte olen oled oleme olete olid oli olnud oleks saab saan saad saame peab võin võiks kuidas väga palun aitäh jah siin seal praegu nüüd täna homme eile enne pärast kuni üle alla tere'),
- lv:set('es tu viņš viņa mēs jūs viņi viņas man tev viņam mums jums mani tevi savu mans tavs mūsu jūsu ir bija būs būt esmu esi esam esat ne nav nē jā un vai bet ka kā kad kur kāpēc ko kas cik par ar bez no uz pie pēc pirms līdz tā tas tāds šis šī šie te tur šeit tagad šodien rīt vakar lūdzu paldies sveiki labdien labrīt'),
- tl:set('ako ikaw siya kami tayo kayo sila ko mo niya natin namin ninyo nila akin iyo kanya atin amin inyo kanila ang ng mga sa ay na pa ba po opo ho hindi oo wala mayroon may din rin naman lang lamang para kung kapag dahil kasi habang pero at o kaya kung saan kailan ano sino bakit paano gaano ito iyan iyon dito diyan doon ngayon bukas kahapon salamat kumusta kamusta magandang mabuti gusto kailangan paki sige tara talaga puwede pwede pasensya ingat')
+ lv:set('es tu viņš viņa mēs jūs viņi viņas man tev viņam mums jums mani tevi savu mans tavs mūsu jūsu ir bija būs būt esmu esi esam esat ne nav nē jā un vai bet ka kā kad kur kāpēc ko kas cik par ar bez no uz pie pēc pirms līdz tā tas tāds šis šī šie te tur šeit tagad šodien rīt vakar lūdzu paldies sveiki labdien labrīt')
 };
 const CONV={
- lv:set('labrīt labdien labvakar sveiki paldies lūdzu atvainojiet uzredzēšanos gribētu dzert tēju kafiju ēst mājās rīgā latvijā strādāju dzīvoju labi prieks satikties cilvēks'),
- tl:set('kumusta kamusta salamat magandang umaga gabi hapon tanghali ingat paalam pasensya kape tsaa tubig pagkain bahay trabaho eskwela mahal kita kumain uminom matulog punta pumunta kain inom tara aalis umuwi uuwi pagod masaya masarap masama maganda mabait sandali mamaya ngayon bukas kahapon gustong gusto kong kailangan nating nakakaintindi kaibigan po opo taga taga saan bakit tagalog pilipinas pilipino')
+ lv:set('labrīt labdien labvakar sveiki paldies lūdzu atvainojiet uzredzēšanos gribētu dzert tēju kafiju ēst mājās rīgā latvijā strādāju dzīvoju labi prieks satikties cilvēks')
 };
 const AMBIG=set('on me see tea tee a as at in is he no so to ma sa ka ba po na may din rin kita ko mo es tu ar an la si se ja arm hall main all era seal room king end and can art pan plane mine line roll sale side ring test tag sport son');
 const EN_CONTRACTION=/^(?:(?:i|you|we|they|he|she|it|that|what|who|where|there|here|let|this|how|when|why)'(?:m|re|s|ve|ll|d)|[a-z]+n't)$/u;
@@ -20,7 +18,7 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const TINY=new Map();
 function tiny(s){let v=TINY.get(s);if(!v){v=detectAll(s);if(TINY.size>=512)TINY.clear();TINY.set(s,v)}return v}
 function word(raw,a,b){
- const w=norm(raw), row=multiFrequency.get(w)||[0,0,0,0],i=LANGS.indexOf(a),j=LANGS.indexOf(b);
+ const w=norm(raw), row=multiFrequency.get(w)||[0,0,0],i=LANGS.indexOf(a),j=LANGS.indexOf(b);
  const ga=GRAM[a].has(w),gb=GRAM[b].has(w),ca=CONV[a]?.has(w),cb=CONV[b]?.has(w);
  let s=clamp((row[i]-row[j])*.09,-4.3,4.3);
  const amb=AMBIG.has(w)&&(ga&&gb||row[i]>15&&row[j]>15&&Math.abs(row[i]-row[j])<25);
@@ -39,8 +37,7 @@ function segmentPart(part,group,a,b){
  const ms=[...part.matchAll(/\p{L}+(?:['’\-]\p{L}+)*/gu)];if(!ms.length)return [{text:part,lang:'neutral',uncertain:false,group}];
  const v=ms.map(m=>word(m[0],a,b)),n=v.length;
  // Recognized function-word sequences constrain ambiguous homographs.
- const boosts=[['tl',/^(?:ang mga|ng mga|gusto ko|gusto kong|mahal kita|salamat po|kumusta ka|kamusta ka|magandang umaga|magandang gabi|magandang hapon|ako ay|hindi ko|hindi ako|sa akin|sa iyo|sa bahay|sa trabaho)$/u],
- ['lv',/^(?:es esmu|es gribu|es gribētu|kā tev|kā jums|man ir|man nav|tu esi|mēs esam|jūs esat|labu nakti)$/u],
+ const boosts=[['lv',/^(?:es esmu|es gribu|es gribētu|kā tev|kā jums|man ir|man nav|tu esi|mēs esam|jūs esat|labu nakti)$/u],
  ['et',/^(?:ma ei|ei tea|see on|ma olen|mul on|me oleme|tere hommikust|head ööd)$/u],
  ['en',/^(?:see you|drink tea|on the|help me|i am|i want|i have|i need|thank you|good morning|good night|how are|are you|can you)$/u]];
  for(let i=0;i<n-1;i++){

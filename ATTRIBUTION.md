@@ -12,5 +12,4 @@ ede602b6d0569606692e91bdf8fd5fe66cf281547d21640d92b2ed2ef73c4270  et_50k.txt
 
 ## v0.2.0 expansion (same pinned source revision)
 - Latvian 2018: https://github.com/hermitdave/FrequencyWords/blob/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/lv/lv_50k.txt ; SHA-256 22ed7023c0d49d1a79a1ff81ccaec8aeca224cb75f49b43bfb8f89b162f93ad0.
-- Tagalog 2018: https://github.com/hermitdave/FrequencyWords/blob/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/tl/tl_full.txt ; SHA-256 83defa364a79c87e6f4e18f6589a4b4a5e1fe5722d5afe9792cd9ee3aec509f8.
-- multi-frequency.mjs is a separately licensed CC BY-SA 4.0 adaptation of all four lists. build_multilexicon.py reproduces it; normalized log-frequency bins, no sentence data. The Tagalog source is much smaller, so unknown words may need manual review.
+- multi-frequency.mjs is a separately licensed CC BY-SA 4.0 adaptation of the three retained lists. build_multilexicon.py reproduces it; normalized log-frequency bins, no sentence data. v0.2.0 DEV R2 removes Tagalog from the bundled adaptation; scores for the retained languages are unchanged.

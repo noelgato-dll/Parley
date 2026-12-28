@@ -1,3 +1,4 @@
+import {bindViewport} from './viewport.mjs';
 import {detectPair} from './detect-multi.mjs';
 import {LANG,LANGS,validPair,pairName,isPivot} from './languages.mjs';
 import {translator,offlineStatus,installedPacks,preparePacks,clearPacks} from './engine.mjs';
@@ -8,16 +9,19 @@ const auto=$('auto'),theme=$('theme'),settings=$('settingsPanel');
 const prefKey='parley-preferences-v1';
 function prefs(){try{return JSON.parse(localStorage.getItem(prefKey))||{}}catch{return{}}}
 const p=prefs();langA.value=LANGS.includes(p.a)?p.a:'en';langB.value=validPair(langA.value,p.b)?p.b:langA.value==='en'?'et':'en';auto.checked=p.auto!==false;
+const outputPanel=out.closest('.output-panel');
+function updatePairIndicator(){$('pairIndicator').textContent=pairName(langA.value,langB.value)}
+updatePairIndicator();bindViewport(src);
 let lastA=langA.value,lastB=langB.value;
 theme.value=['dark','light','system'].includes(p.theme)?p.theme:'dark';
 function savePrefs(){try{localStorage.setItem(prefKey,JSON.stringify({a:langA.value,b:langB.value,theme:theme.value,auto:auto.checked}))}catch{}}
 const media=matchMedia('(prefers-color-scheme: light)');
 function applyTheme(){const mode=theme.value==='system'?(media.matches?'light':'dark'):theme.value;document.documentElement.dataset.theme=mode;document.querySelector('meta[name=theme-color]').content=mode==='light'?'#f3f5f8':'#171b20';}
-applyTheme();media.addEventListener?.('change',applyTheme);
+applyTheme();savePrefs();media.addEventListener?.('change',applyTheme);
 theme.addEventListener('change',()=>{applyTheme();savePrefs()});
 for(const sel of [langA,langB])sel.addEventListener('change',()=>{
  const other=sel===langA?langB:langA;if(sel.value===other.value)other.value=sel===langA?lastA:lastB;
- lastA=langA.value;lastB=langB.value;packReady=false;packState=null;savePrefs();onInput();refreshOffline();
+ lastA=langA.value;lastB=langB.value;packReady=false;packState=null;savePrefs();updatePairIndicator();onInput(false);refreshOffline();
 });
 let segments=[],translation='',translatedSegments=[],rev=0,timer=null,pending=null,running=false,preparing=false,packReady=false,shellReady=false,packState=null;
 function header(){
@@ -36,7 +40,7 @@ function progress(n,total,label){
 }
 function endProgress(){$('progressWrap').hidden=true}
 function setOutput(value='',placeholder='Translation will appear here.'){
- out.replaceChildren();
+ outputPanel.removeAttribute('data-stale');outputPanel.toggleAttribute('data-result',!!value);if(!value)$('direction').textContent='';out.replaceChildren();
  if(value)out.textContent=value;
  else{const s=document.createElement('span');s.className='placeholder';s.textContent=placeholder;out.append(s)}
 }
@@ -50,7 +54,7 @@ function updateReview(){
  $('reviewSummary').textContent=uncertain?('Review '+uncertain+' uncertain segment'+(uncertain===1?'':'s')):'Review language detection';
  $('reviewSummary').classList.toggle('warning',uncertain>0);
  for(const seg of meaningful){
-   const row=document.createElement('div');row.className='segment';
+   const row=document.createElement('div');row.className='segment';row.dataset.slot=seg.lang===langA.value?'a':seg.lang===langB.value?'b':'neutral';
    const label=document.createElement('div');label.className='segment-label';
    const span=document.createElement('span');span.textContent=seg.text.trim();
    const detail=document.createElement('small');detail.className='segment-evidence';
@@ -65,10 +69,12 @@ function updateReview(){
  }
 }
 function invalidate(){rev++;translation='';translatedSegments=[];enableOutput(false);stopSpeech();$('direction').textContent='';clearTimeout(timer);pending=null;}
-function onInput(){
+function onInput(keepPrevious=true){
+ const showPrevious=keepPrevious&&outputPanel.hasAttribute('data-result');
  invalidate();segments=detectPair(src.value,langA.value,langB.value);$('charCount').textContent=src.value.length+' / 2000';updateReview();
  if(!src.value.trim()){setOutput();note();return}
- setOutput('',auto.checked?'Waiting to translate…':'Tap Translate.');note();
+ if(showPrevious){outputPanel.setAttribute('data-stale','');$('direction').textContent=auto.checked?'Updating…':'Previous result';}
+ else setOutput('',auto.checked?'Waiting to translate…':'Tap Translate.');note();
  if(auto.checked)queue(650);
 }
 function queue(delay=0){clearTimeout(timer);const id=rev;timer=setTimeout(()=>{if(id!==rev)return;pending={id,segments:segments.map(s=>({...s})),text:src.value,a:langA.value,b:langB.value};drain()},delay);}
@@ -77,7 +83,7 @@ const mb=n=>(n/1e6).toFixed(1)+' MB';
 function routeInfo(a,b){return isPivot(a,b)?'Via English · offline after download':'Direct translation'}
 async function refreshOffline(){
  const a=langA.value,b=langB.value;
- $('selectedPair').textContent=pairName(a,b)+' · '+routeInfo(a,b);
+ updatePairIndicator();$('selectedPair').textContent=pairName(a,b)+' · '+routeInfo(a,b);
  try{
   const [s,packs]=await Promise.all([offlineStatus(a,b),installedPacks()]);
   if(a!==langA.value||b!==langB.value)return;
@@ -85,13 +91,16 @@ async function refreshOffline(){
   $('modelState').textContent=s.ready?'Selected packs ready · '+mb(s.total):mb(s.stored)+' / '+mb(s.total)+' downloaded · '+mb(s.total-s.stored)+' remaining';
   $('download').textContent=s.ready?'Verify selected packs':'Download selected packs · '+mb(s.total-s.stored);
   $('download').disabled=preparing||running||(!navigator.onLine&&!s.ready);
-  $('remove').disabled=s.stored===0||preparing||running;
   $('packList').replaceChildren();
   for(const p of packs){
     const row=document.createElement('div');row.className='pack-entry';
     const name=document.createElement('span');name.textContent=LANG[p.lang]+' ↔ English';
     const state=document.createElement('small');state.textContent=p.ready?'Ready · '+mb(p.total):p.stored?mb(p.stored)+' / '+mb(p.total):'Not downloaded · '+mb(p.total);
-    row.append(name,state);$('packList').append(row);
+    const controls=document.createElement('div');controls.className='pack-actions';
+    const downloadBtn=document.createElement('button');downloadBtn.type='button';downloadBtn.className='primary';downloadBtn.textContent=p.ready?'Verify':'Download';downloadBtn.setAttribute('aria-label',(p.ready?'Verify ':'Download ')+LANG[p.lang]+' pack');
+    downloadBtn.disabled=preparing||running||(!p.ready&&!navigator.onLine);downloadBtn.addEventListener('click',()=>preparePair('en',p.lang));
+    const removeBtn=document.createElement('button');removeBtn.type='button';removeBtn.textContent='Remove';removeBtn.setAttribute('aria-label','Remove '+LANG[p.lang]+' pack');removeBtn.disabled=preparing||running||p.stored===0;removeBtn.addEventListener('click',()=>removePair(p.lang));
+    controls.append(downloadBtn,removeBtn);row.append(name,state,controls);$('packList').append(row);
   }
  }catch{if(a!==langA.value||b!==langB.value)return;$('modelState').textContent='Offline packs unavailable. Use HTTPS or localhost.';packReady=false;packState=null}
  header();
@@ -100,7 +109,7 @@ async function drain(){
  if(running||preparing||!pending)return;
  const job=pending;pending=null;
  if(job.id!==rev||!job.text.trim())return;
- running=true;header();$('remove').disabled=true;$('download').disabled=true;enableOutput(false);note();progress(0,0,'Translating locally');
+ running=true;header();disablePackControls();enableOutput(false);note();progress(0,0,'Translating locally');
  try{
    const required=await offlineStatus(job.a,job.b);
    if(job.id!==rev)return;
@@ -122,9 +131,9 @@ async function drain(){
  }
 }
 let composing=false;src.addEventListener('compositionstart',()=>{composing=true;invalidate()});src.addEventListener('compositionend',()=>{composing=false;onInput()});src.addEventListener('input',()=>{if(!composing)onInput()});
-$('translate').addEventListener('click',()=>{if(!src.value.trim())return;if(!packReady&&packState){if(!settings.open)settings.showModal();refreshOffline();return;}invalidate();setOutput('','Translating…');queue(0)});
+$('translate').addEventListener('click',()=>{if(!src.value.trim())return;if(!packReady&&packState){openSettings();return;}const prior=outputPanel.hasAttribute('data-result');invalidate();if(prior){outputPanel.setAttribute('data-stale','');$('direction').textContent='Updating…'}else setOutput('','Translating…');queue(0)});
 auto.addEventListener('change',()=>{savePrefs();if(auto.checked&&src.value.trim())queue(0);else clearTimeout(timer)});
-$('clear').addEventListener('click',()=>{src.value='';onInput();src.focus()});
+$('clear').addEventListener('click',()=>{src.value='';onInput(false);src.focus()});
 $('paste').addEventListener('click',async()=>{try{let t=await navigator.clipboard.readText();src.value=t.slice(0,2000);onInput();src.focus()}catch{src.focus();note('Use the system Paste command in the input box.')}});
 $('copy').addEventListener('click',async()=>{if(!translation)return;try{await navigator.clipboard.writeText(translation);note('Copied.')}catch{const selection=getSelection(),range=document.createRange();range.selectNodeContents(out);selection.removeAllRanges();selection.addRange(range);note('Text selected. Use your system Copy command.')}});
 $('listen').addEventListener('click',()=>{
@@ -132,27 +141,46 @@ $('listen').addEventListener('click',()=>{
  if(speechSynthesis.speaking){stopSpeech();return}
  const voices=speechSynthesis.getVoices().filter(v=>v.localService);
  const spoken=translatedSegments.filter(s=>s.resultLang&&s.result.trim());
- const speechJobs=spoken.map(s=>({s,voice:voices.find(v=>{const l=v.lang.toLowerCase().split('-')[0];return l===s.resultLang||s.resultLang==='tl'&&l==='fil'})}));
+ const speechJobs=spoken.map(s=>({s,voice:voices.find(v=>{const l=v.lang.toLowerCase().split('-')[0];return l===s.resultLang})}));
  if(!speechJobs.length||speechJobs.some(j=>!j.voice)){note('A local voice for one or both languages is unavailable.');return}
  $('listen').querySelector('span').textContent='Stop';
  speechJobs.forEach(({s,voice},i)=>{const u=new SpeechSynthesisUtterance(s.result);u.voice=voice;u.lang=voice.lang;u.onend=()=>{if(i===speechJobs.length-1)$('listen').querySelector('span').textContent='Listen'};u.onerror=()=>{stopSpeech();note('Speech playback unavailable.');};speechSynthesis.speak(u)});
 });
-$('settings').addEventListener('click',()=>{if(!settings.open)settings.showModal();refreshOffline()});$('closeSettings').addEventListener('click',()=>settings.close());
+function openSettings(){src.blur();if(!settings.open)settings.showModal();refreshOffline()}
+$('settings').addEventListener('click',openSettings);$('closeSettings').addEventListener('click',()=>settings.close());
 settings.addEventListener('click',e=>{if(e.target===settings)settings.close()});
-$('download').addEventListener('click',async()=>{
- if(running||preparing){$('modelState').textContent='Please wait for the current translation to finish.';return}
- const a=langA.value,b=langB.value;
- preparing=true;langA.disabled=langB.disabled=true;header();$('download').disabled=true;$('remove').disabled=true;
- try{await preparePacks(a,b,(n,t)=>{$('modelState').textContent='Preparing selected packs… '+Math.round(n/t*100)+'%';progress(n,t,'Preparing offline packs')});note('Selected language packs prepared.')}
- catch(e){note('Offline setup failed: '+e.message,true);$('modelState').textContent='Offline setup failed: '+e.message}
- finally{preparing=false;langA.disabled=langB.disabled=false;endProgress();await refreshOffline();if(packReady&&src.value.trim()){if(auto.checked)queue(0);else setOutput('','Tap Translate.')}else if(pending)drain()}
-});
-$('remove').addEventListener('click',async()=>{
+function disablePackControls(){
+ $('download').disabled=true;for(const b of $('packList').querySelectorAll('button'))b.disabled=true;
+}
+function packMessage(message='',error=false){
+ const p=$('packMessage');p.hidden=!message;p.textContent=message;p.classList.toggle('warn',error);
+}
+async function preparePair(a,b){
+ if(running||preparing)return;
+ preparing=true;langA.disabled=langB.disabled=true;header();disablePackControls();
+ const name=pairName(a,b);
+ try{
+  await preparePacks(a,b,(n,t)=>{packMessage('Preparing '+name+' · '+Math.round(n/t*100)+'%');progress(n,t,'Preparing offline packs')});
+  packMessage(name+' ready.');note('Language packs prepared.');
+ }catch(e){packMessage('Offline setup failed: '+e.message,true);note('Offline setup failed: '+e.message,true)}
+ finally{
+  preparing=false;langA.disabled=langB.disabled=false;endProgress();await refreshOffline();
+  if(packReady&&src.value.trim()&&!translation){if(auto.checked)queue(0);else setOutput('','Tap Translate.')}
+  else if(pending)drain();
+ }
+}
+$('download').addEventListener('click',()=>preparePair(langA.value,langB.value));
+async function removePair(lang){
  if(preparing||running)return;
- const a=langA.value,b=langB.value;
- if(!confirm('Remove the selected pair’s downloaded packs? Other pairs sharing these models may need downloading again.'))return;
- translator.kill();invalidate();await clearPacks(a,b);await refreshOffline();setOutput('','Download selected language packs.');note('Selected packs removed.');
-});
+ if(!confirm('Remove the '+LANG[lang]+' ↔ English offline pack? Other pairs using this pack may need downloading again.'))return;
+ preparing=true;langA.disabled=langB.disabled=true;disablePackControls();header();
+ try{
+  translator.kill();await clearPacks('en',lang);
+  if(lang===langA.value||lang===langB.value){invalidate();setOutput('','Download selected language packs.');}
+  packMessage(LANG[lang]+' pack removed.');note('Language pack removed.');
+ }catch(e){packMessage('Could not remove pack: '+e.message,true)}
+ finally{preparing=false;langA.disabled=langB.disabled=false;await refreshOffline();if(pending)drain();}
+}
 window.addEventListener('online',refreshOffline);window.addEventListener('offline',refreshOffline);
 if('serviceWorker' in navigator){
  navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(async()=>{await navigator.serviceWorker.ready;shellReady=true;await refreshOffline()}).catch(()=>{note('Offline app shell unavailable; translation may still work while online.',true)});

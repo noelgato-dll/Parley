@@ -10,39 +10,36 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').r
 // Exact conversational expressions only. Each row is a semantic equivalent
 // across the available languages, not a model-output substitution table.
 const expressions=[
- ['Hello','Tere','Sveiki','Kumusta'],
- ['Good morning','Tere hommikust','Labrīt','Magandang umaga'],
- ['Good evening','Tere õhtust','Labvakar','Magandang gabi'],
- ['Good night','Head ööd','Ar labu nakti','Magandang gabi'],
- ['Good afternoon','Tere päevast','Labdien','Magandang hapon'],
- ['Goodbye','Nägemist','Uz redzēšanos','Paalam'],
- ['Thank you','Aitäh','Paldies','Salamat'],
- ['Thank you very much','Suur aitäh','Liels paldies','Maraming salamat'],
- ['How are you','Kuidas sul läheb','Kā tev iet','Kumusta ka'],
- ['No problem','Pole probleemi','Nav problēmu','Walang problema'],
- ['Take care','Hoia end','Saudzē sevi','Ingat'],
- ['Please','Palun','Lūdzu','Pakiusap'],
- ['For helping me out','Et mind aitasid','Par palīdzību','Sa pagtulong sa akin'],
- ['Yes','Jah','Jā','Oo'],['No','Ei','Nē','Hindi']
+ ['Hello','Tere','Sveiki'],
+ ['Good morning','Tere hommikust','Labrīt'],
+ ['Good evening','Tere õhtust','Labvakar'],
+ ['Good night','Head ööd','Ar labu nakti'],
+ ['Good afternoon','Tere päevast','Labdien'],
+ ['Goodbye','Nägemist','Uz redzēšanos'],
+ ['Thank you','Aitäh','Paldies'],
+ ['Thank you very much','Suur aitäh','Liels paldies'],
+ ['How are you','Kuidas sul läheb','Kā tev iet'],
+ ['No problem','Pole probleemi','Nav problēmu'],
+ ['Take care','Hoia end','Saudzē sevi'],
+ ['Please','Palun','Lūdzu'],
+ ['For helping me out','Et mind aitasid','Par palīdzību'],
+ ['Yes','Jah','Jā'],['No','Ei','Nē']
 ];
-const codes=['en','et','lv','tl'];
+const codes=['en','et','lv'];
 function exactPhrase(text,from,to){
  const word=norm(strip(text)),i=codes.indexOf(from),j=codes.indexOf(to);
  if(i<0||j<0)return null;
  const hits=expressions.filter(row=>norm(row[i])===word);
- // Ambiguous phrase (e.g. Tagalog greeting versus farewell) goes to neural model.
+ // Ambiguous phrase goes to neural model.
  if(hits.length===1)return hits[0][j]+mark(text);
- if(from==='tl'&&word==='kamusta ka')return expressions[8][j]+mark(text);
  return null;
 }
 const cues={
- lv:[['i would like to','es gribētu'],['i want to','es gribu'],['i have to','man jā'],['i need to','man vajag']],
- tl:[['i want to','gusto kong'],['i would like to','nais kong'],['i need to','kailangan kong']]
+ lv:[['i would like to','es gribētu'],['i want to','es gribu'],['i have to','man jā'],['i need to','man vajag']]
 };
 const bareEN=new Set('ask be buy call come cook do drink drive eat find get give go have help learn listen live meet read return see sleep speak stay study take talk teach tell travel use visit wait walk work write'.split(' '));
 const bareLV=/^(?:[\p{L}-]+t|būt)$/u;
-const bareTL=new Set('uminom kumain pumunta magtrabaho mag-aral matulog bumili magluto tumulong magbasa magsulat umuwi makipagkita maglakad manood makinig magsalita maghintay'.split(' '));
-function verb(s,lang){const w=norm(s).match(/^\p{L}+(?:-\p{L}+)*/u)?.[0]||'';return lang==='en'?bareEN.has(w):lang==='lv'?bareLV.test(w):lang==='tl'?bareTL.has(w):false}
+function verb(s,lang){const w=norm(s).match(/^\p{L}+(?:-\p{L}+)*/u)?.[0]||'';return lang==='en'?bareEN.has(w):lang==='lv'?bareLV.test(w):false}
 function collapseCue(s){return norm(s).replace(/^i'd like(?: to)?$/u,'i would like to').replace(/^i would like$/u,'i would like to').replace(/^i want$/u,'i want to')}
 function result(seg,value,to,method){return {...seg,result:value,resultLang:seg.lang==='neutral'?null:to,method,contextUsed:method==='aligned-grammar'||method==='grammar-cue'||method==='anchored-context'}}
 async function anchored(group,translate,a,b){

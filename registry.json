@@ -57,64 +57,6 @@
       "sha256": "89a3deea4ae7d674fb46a4dae39135dd4dfaac9786f2868d0b5bc5c0aca2ef83"
     }
   },
-  "entl": {
-    "model": {
-      "path": "entl/model.entl.intgemm.alphas.bin",
-      "bytes": 31561787,
-      "sha256": "33b71965ab9c9c533c63444551c9483e811dd540e75e4cfe21d062a83a60b72f",
-      "chunks": [
-        {
-          "path": "entl/model.entl.intgemm.alphas.bin.part01",
-          "bytes": 16000000,
-          "sha256": "e05ff7d9eb04425cc8cf0fda9d8db8d79b5182e23a91d0898e8b116cda652e28"
-        },
-        {
-          "path": "entl/model.entl.intgemm.alphas.bin.part02",
-          "bytes": 15561787,
-          "sha256": "d5eba2899dea153f24e7e33c5dca5130773e469fe2749d5771fcab95fb564f16"
-        }
-      ]
-    },
-    "lex": {
-      "path": "entl/lex.50.50.entl.s2t.bin",
-      "bytes": 2782328,
-      "sha256": "6e129305669e4b79ac6fed8f9f4bea3b7f1372440bc26670d94b40a4f3398164"
-    },
-    "vocab": {
-      "path": "entl/vocab.entl.spm",
-      "bytes": 812108,
-      "sha256": "bc9fe1743f2ef0b91c71506c47b0344ef9d3ce6047becfbced81c6c6dbb6109b"
-    }
-  },
-  "tlen": {
-    "vocab": {
-      "path": "tlen/vocab.tlen.spm",
-      "bytes": 814564,
-      "sha256": "87fc7d825b65eaf53d53efbd7f95125b8b4b92768b763a73ecf569ebfb789992"
-    },
-    "lex": {
-      "path": "tlen/lex.50.50.tlen.s2t.bin",
-      "bytes": 4952652,
-      "sha256": "1b008e03e1de8894a33e534ac6fdf6222ec8fc8c13fb8b5c8485fdcb1a2e77ee"
-    },
-    "model": {
-      "path": "tlen/model.tlen.intgemm.alphas.bin",
-      "bytes": 31561787,
-      "sha256": "be2e4b60b2be35d8f32e3f68f0a3a567e6a4a27c521d5a9fd6017d1e47599e37",
-      "chunks": [
-        {
-          "path": "tlen/model.tlen.intgemm.alphas.bin.part01",
-          "bytes": 16000000,
-          "sha256": "20546a5dc382db39b0f176fbff90ed7fa0bea946e90a9b54cde214477c2342c3"
-        },
-        {
-          "path": "tlen/model.tlen.intgemm.alphas.bin.part02",
-          "bytes": 15561787,
-          "sha256": "748e7584dfce4ca6cfb37be4a79c43d586cd9c19cae6f63a4dbc8034ed94451f"
-        }
-      ]
-    }
-  },
   "enlv": {
     "model": {
       "path": "enlv/model.enlv.intgemm.alphas.bin",
