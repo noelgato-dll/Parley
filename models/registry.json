@@ -1,0 +1,60 @@
+{
+  "enet": {
+    "vocab": {
+      "path": "enet/vocab.enet.spm",
+      "bytes": 817574,
+      "sha256": "89a3deea4ae7d674fb46a4dae39135dd4dfaac9786f2868d0b5bc5c0aca2ef83"
+    },
+    "model": {
+      "path": "enet/model.enet.intgemm.alphas.bin",
+      "bytes": 31561787,
+      "sha256": "36bdc87f8d500861a5d286ebd3ea58df530da87e31b8a233f5e9c46c300c281d",
+      "chunks": [
+        {
+          "path": "enet/model.enet.intgemm.alphas.bin.part01",
+          "bytes": 16000000,
+          "sha256": "340bed17c701de84b371f0fa1d16e677533f029dd4b39fd22283ba7d06d15333"
+        },
+        {
+          "path": "enet/model.enet.intgemm.alphas.bin.part02",
+          "bytes": 15561787,
+          "sha256": "18702ed6ba46bba4f8cda875f9b59c4d9d194aa9e298f15f83657c5d02af08e3"
+        }
+      ]
+    },
+    "lex": {
+      "path": "enet/lex.50.50.enet.s2t.bin",
+      "bytes": 3488368,
+      "sha256": "259c60582f49449c226a6e5a369481c68322013f367e459e54c595686c05d4d8"
+    }
+  },
+  "eten": {
+    "lex": {
+      "path": "eten/lex.50.50.eten.s2t.bin",
+      "bytes": 4625968,
+      "sha256": "ad9750f3b41cb5686e561608271a0dc935fc827bf43226e579a6f48a3f6b5f11"
+    },
+    "model": {
+      "path": "eten/model.eten.intgemm.alphas.bin",
+      "bytes": 31561787,
+      "sha256": "df844b3a6df906b2e0682fb7765694f35b351854db00f964896d9c8c365fbff3",
+      "chunks": [
+        {
+          "path": "eten/model.eten.intgemm.alphas.bin.part01",
+          "bytes": 16000000,
+          "sha256": "1577a98b5cc8fb799feff1b28f0b954cdd5324465bde9347679c3d2595f8695e"
+        },
+        {
+          "path": "eten/model.eten.intgemm.alphas.bin.part02",
+          "bytes": 15561787,
+          "sha256": "a617d6093274c78e4d35e7e2f87baa113f33842044d89a6c75477e28747e3740"
+        }
+      ]
+    },
+    "vocab": {
+      "path": "eten/vocab.eten.spm",
+      "bytes": 817574,
+      "sha256": "89a3deea4ae7d674fb46a4dae39135dd4dfaac9786f2868d0b5bc5c0aca2ef83"
+    }
+  }
+}

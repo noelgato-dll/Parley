@@ -1,0 +1,116 @@
+[
+  {
+    "hash": "89a3deea4ae7d674fb46a4dae39135dd4dfaac9786f2868d0b5bc5c0aca2ef83",
+    "name": "vocab.enet.spm",
+    "schema": 1759520640617,
+    "toLang": "et",
+    "version": "2.0",
+    "fileType": "vocab",
+    "fromLang": "en",
+    "attachment": {
+      "hash": "89a3deea4ae7d674fb46a4dae39135dd4dfaac9786f2868d0b5bc5c0aca2ef83",
+      "size": 817574,
+      "filename": "vocab.enet.spm",
+      "location": "main-workspace/translations-models/957b94c4-d106-40b7-b4e2-176f2a923d32.spm",
+      "mimetype": "text/plain"
+    },
+    "filter_expression": "",
+    "id": "41561d16-be79-4d37-a0e9-4c6bf6bb5efb",
+    "last_modified": 1759521854711
+  },
+  {
+    "hash": "36bdc87f8d500861a5d286ebd3ea58df530da87e31b8a233f5e9c46c300c281d",
+    "name": "model.enet.intgemm.alphas.bin",
+    "schema": 1759520642209,
+    "toLang": "et",
+    "version": "2.0",
+    "fileType": "model",
+    "fromLang": "en",
+    "attachment": {
+      "hash": "36bdc87f8d500861a5d286ebd3ea58df530da87e31b8a233f5e9c46c300c281d",
+      "size": 31561787,
+      "filename": "model.enet.intgemm.alphas.bin",
+      "location": "main-workspace/translations-models/4c2378de-a52b-4773-9f1a-73ca396520e1.bin",
+      "mimetype": "application/octet-stream"
+    },
+    "filter_expression": "",
+    "id": "ac59477c-ca95-43d3-a310-b58c44e92274",
+    "last_modified": 1759521854696
+  },
+  {
+    "hash": "259c60582f49449c226a6e5a369481c68322013f367e459e54c595686c05d4d8",
+    "name": "lex.50.50.enet.s2t.bin",
+    "schema": 1759520654114,
+    "toLang": "et",
+    "version": "2.0",
+    "fileType": "lex",
+    "fromLang": "en",
+    "attachment": {
+      "hash": "259c60582f49449c226a6e5a369481c68322013f367e459e54c595686c05d4d8",
+      "size": 3488368,
+      "filename": "lex.50.50.enet.s2t.bin",
+      "location": "main-workspace/translations-models/074d0851-cd04-4494-8037-ac14bab5663c.bin",
+      "mimetype": "application/octet-stream"
+    },
+    "filter_expression": "",
+    "id": "823eecf2-3ba0-4020-9f53-bd080aeacb2e",
+    "last_modified": 1759521854681
+  },
+  {
+    "hash": "ad9750f3b41cb5686e561608271a0dc935fc827bf43226e579a6f48a3f6b5f11",
+    "name": "lex.50.50.eten.s2t.bin",
+    "schema": 1758214129776,
+    "toLang": "en",
+    "version": "2.0",
+    "fileType": "lex",
+    "fromLang": "et",
+    "attachment": {
+      "hash": "ad9750f3b41cb5686e561608271a0dc935fc827bf43226e579a6f48a3f6b5f11",
+      "size": 4625968,
+      "filename": "lex.50.50.eten.s2t.bin",
+      "location": "main-workspace/translations-models/d1eac33a-7bc9-4434-83ba-2f4d4b71169e.bin",
+      "mimetype": "application/octet-stream"
+    },
+    "filter_expression": "",
+    "id": "a3c86caf-1535-42ce-ac19-81d90dd63765",
+    "last_modified": 1758219707397
+  },
+  {
+    "hash": "df844b3a6df906b2e0682fb7765694f35b351854db00f964896d9c8c365fbff3",
+    "name": "model.eten.intgemm.alphas.bin",
+    "schema": 1758214122082,
+    "toLang": "en",
+    "version": "2.0",
+    "fileType": "model",
+    "fromLang": "et",
+    "attachment": {
+      "hash": "df844b3a6df906b2e0682fb7765694f35b351854db00f964896d9c8c365fbff3",
+      "size": 31561787,
+      "filename": "model.eten.intgemm.alphas.bin",
+      "location": "main-workspace/translations-models/db579f73-6a71-45fa-b8a2-4a10592d1708.bin",
+      "mimetype": "application/octet-stream"
+    },
+    "filter_expression": "",
+    "id": "ec546079-e0b3-4ea4-ba14-3b94d94f445d",
+    "last_modified": 1758219707393
+  },
+  {
+    "hash": "89a3deea4ae7d674fb46a4dae39135dd4dfaac9786f2868d0b5bc5c0aca2ef83",
+    "name": "vocab.eten.spm",
+    "schema": 1758214128226,
+    "toLang": "en",
+    "version": "2.0",
+    "fileType": "vocab",
+    "fromLang": "et",
+    "attachment": {
+      "hash": "89a3deea4ae7d674fb46a4dae39135dd4dfaac9786f2868d0b5bc5c0aca2ef83",
+      "size": 817574,
+      "filename": "vocab.eten.spm",
+      "location": "main-workspace/translations-models/3d6825f2-7be2-4f57-9c75-1d0eeafc7f8c.spm",
+      "mimetype": "text/plain"
+    },
+    "filter_expression": "",
+    "id": "c940008c-7b51-4669-9bf0-76a50a3a2060",
+    "last_modified": 1758219707366
+  }
+]
