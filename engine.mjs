@@ -1,3 +1,4 @@
+import {directionKeys,route,LANGS} from './languages.mjs';
 const BASE=new URL('./',import.meta.url);
 const MODEL_CACHE='parley-models-v2.0:'+encodeURIComponent(BASE.pathname);
 let registryPromise;
@@ -41,20 +42,34 @@ export async function fetchPart(part,progress=()=>{}){
  } finally {clearTimeout(timer);}
 }
 
-export async function offlineStatus(){
- const registry=await getRegistry(),cache=await modelCache(),all=Object.values(registry).flatMap(x=>Object.values(x));
- let total=0,stored=0; for(const p of all){total+=p.bytes;if(await cache?.match(new URL('models/'+p.path,BASE).href))stored+=p.bytes;}
- return{total,stored,ready:stored===total};
+function filesFor(registry,keys){
+ const result=new Map();for(const k of keys){const model=registry[k];if(!model)throw new Error('Language pack registry missing '+k+'.');for(const p of Object.values(model))result.set(p.path,p)}return [...result.values()];
 }
-export async function preparePacks(onProgress){
- const registry=await getRegistry(),all=Object.values(registry).flatMap(x=>Object.values(x));
+async function stats(parts,cache){
+ let total=0,stored=0;for(const p of parts){total+=p.bytes;if(await cache?.match(new URL('models/'+p.path,BASE).href))stored+=p.bytes}
+ return {total,stored,ready:total>0&&stored===total};
+}
+export async function offlineStatus(a='en',b='et'){
+ const registry=await getRegistry(),cache=await modelCache();
+ return stats(filesFor(registry,directionKeys(a,b)),cache);
+}
+export async function installedPacks(){
+ const registry=await getRegistry(),cache=await modelCache();
+ const packs=[];for(const lang of LANGS.filter(x=>x!=='en'))packs.push({lang,...await stats(filesFor(registry,directionKeys('en',lang)),cache)});
+ return packs;
+}
+export async function preparePacks(a,b,onProgress=()=>{}){
+ const registry=await getRegistry(),all=filesFor(registry,directionKeys(a,b));
  let done=0;const total=all.reduce((s,p)=>s+p.bytes,0);
  for(const p of all){await fetchPart(p,n=>onProgress(done+n,total));done+=p.bytes;}
- const status=await offlineStatus();if(!status.ready)throw new Error('The browser could not retain all language packs. Check available storage.');
+ const status=await offlineStatus(a,b);if(!status.ready)throw new Error('The browser could not retain all selected packs. Check available storage.');
  try{await navigator.storage?.persist?.()}catch{}
  return status;
 }
-export async function clearPacks(){if('caches' in globalThis)await caches.delete(MODEL_CACHE);}
+export async function clearPacks(a,b){
+ const registry=await getRegistry(),cache=await modelCache();
+ for(const part of filesFor(registry,directionKeys(a,b)))await cache?.delete(new URL('models/'+part.path,BASE).href);
+}
 class Translator {
  constructor(){this.worker=null;this.sequence=0;this.pending=new Map();this.loaded=new Set();this.initialization=null;}
  kill(reason=new Error('Translation engine reset.')){
@@ -79,8 +94,11 @@ class Translator {
    });
  }
  async ensure(from,to,onProgress){
-   await this.start();
    const k=from+to;if(this.loaded.has(k))return;
+   // Keep at most two direction models resident. Pivot routes can use four files
+   // over time, but a worker reset releases the previous model pair before loading more.
+   if(this.loaded.size>=2)this.kill();
+   await this.start();
    const reg=await getRegistry(),p=reg[k];if(!p)throw new Error('No local language pack for this direction.');
    let done=0;const total=Object.values(p).reduce((n,p)=>n+p.bytes,0);
    let buffers={};
@@ -88,11 +106,21 @@ class Translator {
    await this.call('loadTranslationModel',[{from,to},{model:buffers.model,shortlist:buffers.lex,vocabs:[buffers.vocab],config:{}}],90000,Object.values(buffers));
    this.loaded.add(k);
  }
- async translate(from,to,text,onProgress,html=false){
+ async direct(from,to,text,onProgress,html=false){
    await this.ensure(from,to,onProgress);
    const r=await this.call('translate',[{models:[{from,to}],texts:[{text,html:html===true,qualityScores:false}]}],90000);
    if(typeof r?.[0]?.target?.text!=='string')throw new Error('Invalid translation engine response.');
    return r[0].target.text;
+ }
+ async translate(from,to,text,onProgress,html=false,current=()=>true){
+   const legs=route(from,to);
+   if(html&&legs.length!==1)throw Error('Aligned grammar is unavailable for pivot routes.');
+   let v=text;
+   for(const [f,t] of legs){
+     if(!current())throw new DOMException('Superseded','AbortError');
+     v=await this.direct(f,t,v,(n,total)=>onProgress?.(n,total,f,t),html&&legs.length===1);
+   }
+   return v;
  }
 }
 export const translator=new Translator();

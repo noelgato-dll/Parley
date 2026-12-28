@@ -16,11 +16,11 @@
 </head>
 <body>
 <main id="shell">
-  <header><div><small>noelgato-dll / v0.1.0 DEV R3</small><h1>PARLEY</h1></div><span id="status" role="status">Initializing</span></header>
+  <header><div><small>noelgato-dll / v0.2.0 DEV</small><h1>PARLEY</h1></div><span id="status" role="status">Initializing</span></header>
   <section class="language-row" aria-label="Selected languages">
-    <label class="language"><span>LANGUAGE A</span><select id="langA" aria-label="Language A"><option value="en">English</option><option value="et">Estonian</option></select></label>
+    <label class="language"><span>LANGUAGE A</span><select id="langA" aria-label="Language A"><option value="en">English</option><option value="et">Estonian</option><option value="lv">Latvian</option><option value="tl">Tagalog</option></select></label>
     <span class="pair-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg></span>
-    <label class="language"><span>LANGUAGE B</span><select id="langB" aria-label="Language B"><option value="en">English</option><option value="et" selected>Estonian</option></select></label>
+    <label class="language"><span>LANGUAGE B</span><select id="langB" aria-label="Language B"><option value="en">English</option><option value="et" selected>Estonian</option><option value="lv">Latvian</option><option value="tl">Tagalog</option></select></label>
   </section>
   <section class="text-panel input-panel" aria-labelledby="inputLabel">
     <div class="panel-head"><h2 id="inputLabel">INPUT</h2><span id="charCount" class="counter">0 / 2000</span></div>
@@ -47,13 +47,15 @@
   <h3>TRANSLATION</h3>
   <label class="setting-row"><span>Translate while typing</span><input id="auto" type="checkbox" role="switch"></label>
   <h3>OFFLINE MODE</h3>
+  <p id="selectedPair" class="help">Selected pair</p>
   <p id="modelState">Checking downloaded language packs…</p>
-  <button id="download" class="full primary" type="button">Prepare offline packs</button>
-  <button id="remove" class="full" type="button">Clear downloaded packs</button>
-  <p class="help">Initial download: about 73 MB for both English–Estonian directions. Models stay on this device. No text is sent to a translation server. iOS may reclaim offline storage.</p>
+  <button id="download" class="full primary" type="button">Download selected packs</button>
+  <button id="remove" class="full" type="button">Remove selected packs</button>
+  <div id="packList" aria-label="Language pack storage"></div>
+  <p class="help">Only selected packs are downloaded. Non-English pairs translate through English. Models stay on-device; iOS may reclaim offline storage.</p>
   <h3>APPLICATION</h3>
-  <p>PARLEY / v0.1.0 DEV R3</p>
-  <p class="help">Experimental offline contextual translation. Detection evidence is heuristic, not a probability. Review uncertain text before use.</p>
+  <p>PARLEY / v0.2.0 DEV</p>
+  <p class="help">Experimental offline contextual translation. Tagalog detection has limited training data. Review uncertain text before use.</p>
   <p><a href="./docs/THIRD-PARTY-NOTICES.md" target="_blank" rel="noopener">Third-party notices</a></p>
 </dialog>
 <noscript>PARLEY requires JavaScript and WebAssembly.</noscript>

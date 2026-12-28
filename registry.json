@@ -1,0 +1,176 @@
+{
+  "enet": {
+    "vocab": {
+      "path": "enet/vocab.enet.spm",
+      "bytes": 817574,
+      "sha256": "89a3deea4ae7d674fb46a4dae39135dd4dfaac9786f2868d0b5bc5c0aca2ef83"
+    },
+    "model": {
+      "path": "enet/model.enet.intgemm.alphas.bin",
+      "bytes": 31561787,
+      "sha256": "36bdc87f8d500861a5d286ebd3ea58df530da87e31b8a233f5e9c46c300c281d",
+      "chunks": [
+        {
+          "path": "enet/model.enet.intgemm.alphas.bin.part01",
+          "bytes": 16000000,
+          "sha256": "340bed17c701de84b371f0fa1d16e677533f029dd4b39fd22283ba7d06d15333"
+        },
+        {
+          "path": "enet/model.enet.intgemm.alphas.bin.part02",
+          "bytes": 15561787,
+          "sha256": "18702ed6ba46bba4f8cda875f9b59c4d9d194aa9e298f15f83657c5d02af08e3"
+        }
+      ]
+    },
+    "lex": {
+      "path": "enet/lex.50.50.enet.s2t.bin",
+      "bytes": 3488368,
+      "sha256": "259c60582f49449c226a6e5a369481c68322013f367e459e54c595686c05d4d8"
+    }
+  },
+  "eten": {
+    "lex": {
+      "path": "eten/lex.50.50.eten.s2t.bin",
+      "bytes": 4625968,
+      "sha256": "ad9750f3b41cb5686e561608271a0dc935fc827bf43226e579a6f48a3f6b5f11"
+    },
+    "model": {
+      "path": "eten/model.eten.intgemm.alphas.bin",
+      "bytes": 31561787,
+      "sha256": "df844b3a6df906b2e0682fb7765694f35b351854db00f964896d9c8c365fbff3",
+      "chunks": [
+        {
+          "path": "eten/model.eten.intgemm.alphas.bin.part01",
+          "bytes": 16000000,
+          "sha256": "1577a98b5cc8fb799feff1b28f0b954cdd5324465bde9347679c3d2595f8695e"
+        },
+        {
+          "path": "eten/model.eten.intgemm.alphas.bin.part02",
+          "bytes": 15561787,
+          "sha256": "a617d6093274c78e4d35e7e2f87baa113f33842044d89a6c75477e28747e3740"
+        }
+      ]
+    },
+    "vocab": {
+      "path": "eten/vocab.eten.spm",
+      "bytes": 817574,
+      "sha256": "89a3deea4ae7d674fb46a4dae39135dd4dfaac9786f2868d0b5bc5c0aca2ef83"
+    }
+  },
+  "entl": {
+    "model": {
+      "path": "entl/model.entl.intgemm.alphas.bin",
+      "bytes": 31561787,
+      "sha256": "33b71965ab9c9c533c63444551c9483e811dd540e75e4cfe21d062a83a60b72f",
+      "chunks": [
+        {
+          "path": "entl/model.entl.intgemm.alphas.bin.part01",
+          "bytes": 16000000,
+          "sha256": "e05ff7d9eb04425cc8cf0fda9d8db8d79b5182e23a91d0898e8b116cda652e28"
+        },
+        {
+          "path": "entl/model.entl.intgemm.alphas.bin.part02",
+          "bytes": 15561787,
+          "sha256": "d5eba2899dea153f24e7e33c5dca5130773e469fe2749d5771fcab95fb564f16"
+        }
+      ]
+    },
+    "lex": {
+      "path": "entl/lex.50.50.entl.s2t.bin",
+      "bytes": 2782328,
+      "sha256": "6e129305669e4b79ac6fed8f9f4bea3b7f1372440bc26670d94b40a4f3398164"
+    },
+    "vocab": {
+      "path": "entl/vocab.entl.spm",
+      "bytes": 812108,
+      "sha256": "bc9fe1743f2ef0b91c71506c47b0344ef9d3ce6047becfbced81c6c6dbb6109b"
+    }
+  },
+  "tlen": {
+    "vocab": {
+      "path": "tlen/vocab.tlen.spm",
+      "bytes": 814564,
+      "sha256": "87fc7d825b65eaf53d53efbd7f95125b8b4b92768b763a73ecf569ebfb789992"
+    },
+    "lex": {
+      "path": "tlen/lex.50.50.tlen.s2t.bin",
+      "bytes": 4952652,
+      "sha256": "1b008e03e1de8894a33e534ac6fdf6222ec8fc8c13fb8b5c8485fdcb1a2e77ee"
+    },
+    "model": {
+      "path": "tlen/model.tlen.intgemm.alphas.bin",
+      "bytes": 31561787,
+      "sha256": "be2e4b60b2be35d8f32e3f68f0a3a567e6a4a27c521d5a9fd6017d1e47599e37",
+      "chunks": [
+        {
+          "path": "tlen/model.tlen.intgemm.alphas.bin.part01",
+          "bytes": 16000000,
+          "sha256": "20546a5dc382db39b0f176fbff90ed7fa0bea946e90a9b54cde214477c2342c3"
+        },
+        {
+          "path": "tlen/model.tlen.intgemm.alphas.bin.part02",
+          "bytes": 15561787,
+          "sha256": "748e7584dfce4ca6cfb37be4a79c43d586cd9c19cae6f63a4dbc8034ed94451f"
+        }
+      ]
+    }
+  },
+  "enlv": {
+    "model": {
+      "path": "enlv/model.enlv.intgemm.alphas.bin",
+      "bytes": 31561787,
+      "sha256": "715f9f444dffa0b39e71955c28bffd30afa4cc8300a192ec8fabb766cc5ba11d",
+      "chunks": [
+        {
+          "path": "enlv/model.enlv.intgemm.alphas.bin.part01",
+          "bytes": 16000000,
+          "sha256": "77ac76c07039a29b278172090373619e12aa462793211550184e844503f0d8b7"
+        },
+        {
+          "path": "enlv/model.enlv.intgemm.alphas.bin.part02",
+          "bytes": 15561787,
+          "sha256": "16985e32796012c17c9cd590bd9158991978350b79aa75ac79d49b8ae4265ca8"
+        }
+      ]
+    },
+    "vocab": {
+      "path": "enlv/vocab.enlv.spm",
+      "bytes": 816287,
+      "sha256": "63146b49ce46ba1283b6956e38efdd4899d1a409cad9d2b6a06cbd4e32ca0808"
+    },
+    "lex": {
+      "path": "enlv/lex.50.50.enlv.s2t.bin",
+      "bytes": 3359096,
+      "sha256": "d54b9bc278558444c5c25df5ae7339b73eee55cf79705f19fec672b6d55d959c"
+    }
+  },
+  "lven": {
+    "model": {
+      "path": "lven/model.lven.intgemm.alphas.bin",
+      "bytes": 17141051,
+      "sha256": "7a96dd363ae9b4485aa254ddbff042223a565a20bfe5ba0ba29b94d8ded0406a",
+      "chunks": [
+        {
+          "path": "lven/model.lven.intgemm.alphas.bin.part01",
+          "bytes": 16000000,
+          "sha256": "87cffe8b1c7512fb3546f8f629a7d8b5f2043c905885f0f6d9b58c7e6ed79928"
+        },
+        {
+          "path": "lven/model.lven.intgemm.alphas.bin.part02",
+          "bytes": 1141051,
+          "sha256": "8f771f1c048872c4e853204f6df640525dca1a2ffa35a2ca7e03aba419bbb235"
+        }
+      ]
+    },
+    "vocab": {
+      "path": "lven/vocab.lven.spm",
+      "bytes": 815278,
+      "sha256": "585a265757c071f5694d1bb7e65b73f38b1d065a62cda61510fa6c54fb87d2c9"
+    },
+    "lex": {
+      "path": "lven/lex.50.50.lven.s2t.bin",
+      "bytes": 4214476,
+      "sha256": "dff852d317f80169899e2e1132277cf922fa7a117b060e09a14dd19c0e1a02b8"
+    }
+  }
+}
