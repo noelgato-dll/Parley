@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171b20">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Private two-way text translation, entirely on your device.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="icon" href="./assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+  <title>PARLEY</title>
+</head>
+<body>
+<main id="shell">
+  <header><div><small>noelgato-dll / v0.1.0 DEV R3</small><h1>PARLEY</h1></div><span id="status" role="status">Initializing</span></header>
+  <section class="language-row" aria-label="Selected languages">
+    <label class="language"><span>LANGUAGE A</span><select id="langA" aria-label="Language A"><option value="en">English</option><option value="et">Estonian</option></select></label>
+    <span class="pair-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg></span>
+    <label class="language"><span>LANGUAGE B</span><select id="langB" aria-label="Language B"><option value="en">English</option><option value="et" selected>Estonian</option></select></label>
+  </section>
+  <section class="text-panel input-panel" aria-labelledby="inputLabel">
+    <div class="panel-head"><h2 id="inputLabel">INPUT</h2><span id="charCount" class="counter">0 / 2000</span></div>
+    <textarea id="source" maxlength="2000" aria-labelledby="inputLabel" placeholder="Enter text in either language…" spellcheck="false" autocomplete="off" autocapitalize="sentences"></textarea>
+    <div class="panel-toolbar"><button class="small-action" id="paste" type="button" title="Paste text"><svg viewBox="0 0 24 24"><rect x="7" y="5" width="13" height="16" rx="2"/><path d="M15 5V3H9v4h6V5M7 9H4v9"/></svg><span>Paste</span></button><button class="small-action" id="clear" type="button" title="Clear all text"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg><span>Clear</span></button></div>
+  </section>
+  <section class="text-panel output-panel" aria-labelledby="outputLabel">
+    <div class="panel-head"><h2 id="outputLabel">TRANSLATION</h2><span id="direction" class="counter"></span></div>
+    <div id="output" class="output" role="region" aria-label="Translated text" tabindex="0"><span class="placeholder">Translation will appear here.</span></div>
+    <div class="panel-toolbar"><button class="small-action" id="listen" type="button" disabled><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg><span>Listen</span></button><button class="small-action" id="copy" type="button" disabled><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg><span>Copy</span></button></div>
+  </section>
+  <div id="review" class="review" hidden><details id="reviewDetails"><summary id="reviewSummary">Review language detection</summary><div id="segments"></div></details></div>
+  <div id="progressWrap" class="progress-wrap" hidden><progress id="progress" max="100"></progress><small id="progressText"></small></div>
+  <p id="notice" role="status" aria-live="polite"></p>
+  <footer>
+    <button id="translate" type="button" class="primary"><svg viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg><span>Translate</span></button>
+    <button id="settings" type="button" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24"><path d="M10 3h4l.6 2.5 2 .9 2.3-1.2 2 3.4-1.8 1.9.1 2.5 1.7 1.9-2 3.5-2.4-.8-2 .9-.5 2.5h-4l-.6-2.5-2-.9-2.3.8-2-3.5 1.7-1.9v-2.5L3.1 8.6l2-3.4 2.3 1.2 2-.9L10 3Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  </footer>
+</main>
+<dialog id="settingsPanel">
+  <div class="dialoghead"><h2>Settings</h2><button id="closeSettings" type="button" aria-label="Close settings"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <h3>APPEARANCE</h3>
+  <label class="setting-row"><span>Theme</span><select id="theme"><option value="dark">Dark</option><option value="light">Light</option><option value="system">System</option></select></label>
+  <h3>TRANSLATION</h3>
+  <label class="setting-row"><span>Translate while typing</span><input id="auto" type="checkbox" role="switch"></label>
+  <h3>OFFLINE MODE</h3>
+  <p id="modelState">Checking downloaded language packs…</p>
+  <button id="download" class="full primary" type="button">Prepare offline packs</button>
+  <button id="remove" class="full" type="button">Clear downloaded packs</button>
+  <p class="help">Initial download: about 73 MB for both English–Estonian directions. Models stay on this device. No text is sent to a translation server. iOS may reclaim offline storage.</p>
+  <h3>APPLICATION</h3>
+  <p>PARLEY / v0.1.0 DEV R3</p>
+  <p class="help">Experimental offline contextual translation. Detection evidence is heuristic, not a probability. Review uncertain text before use.</p>
+  <p><a href="./docs/THIRD-PARTY-NOTICES.md" target="_blank" rel="noopener">Third-party notices</a></p>
+</dialog>
+<noscript>PARLEY requires JavaScript and WebAssembly.</noscript>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>
