@@ -1,4 +1,4 @@
-# PARLEY v0.2.0 DEV R2 — third-party notices
+# PARLEY v1.0.0 STABLE — third-party notices
 
 ## Bergamot Translator
 - Package: @browsermt/bergamot-translator, version 0.4.9.
@@ -27,4 +27,4 @@
 ## PARLEY
 - Original application UI, logic, and generated icon prepared for Serge Noel A. Escota (noelgato-dll).
 - RELAY Core's owner-provided header styling and color palette were used as references. No RELAY executable or unrelated assets are distributed.
-- v0.2.0 DEV R2 only; not a Stable release. Review third-party source and dependency notices before commercial or broad redistribution.
+- v1.0.0 STABLE release. Review third-party source and dependency notices before commercial or broad redistribution.

@@ -132,3 +132,23 @@ dialog a{color:var(--accent)}
 :root[data-zoomed] #shell{position:relative;top:auto;left:auto;transform:none;width:min(100%,var(--shell-width));height:auto;min-height:100dvh;max-height:none;margin:auto;overflow:visible}
 :root[data-zoomed] .text-grid{min-height:380px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Stable: Copy is the only translation action. */
+.output-panel .panel-toolbar{justify-content:flex-end}
+.activation{min-height:100dvh;display:grid;place-items:center;padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));overflow:auto}
+.activation-card{width:min(100%,400px);padding:22px;background:var(--panel);border:1px solid var(--edge);border-radius:15px;display:grid;gap:13px;box-shadow:0 16px 70px var(--shadow)}
+.activation-card header{padding:0 0 9px;border-bottom:1px solid var(--edge)}
+.activation-card header h1{font-size:22px}
+.activation-mark{display:grid;place-items:center;color:var(--accent);padding:7px;border:1px solid var(--edge);border-radius:10px}
+.activation-mark svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.activation-card h2{font-size:16px;font-weight:650}
+.activation-card p{font-size:12px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+.activation-card p.warn{color:var(--state-red)}
+.activation-card form{display:grid;gap:10px}
+.activation-card form>label:first-child{font-size:12px;color:var(--muted);font-weight:600}
+.activation-card input[type=password]{min-width:0;width:100%;padding:11px 12px;border:1px solid var(--edge);border-radius:9px;background:var(--field);font-size:16px}
+.activation-card .remember-row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.activation-card .remember-row input{width:19px;height:19px;accent-color:var(--accent)}
+.activation-card button{min-height:43px;font-size:13px;font-weight:600}
+.activation-card #activationOffline:empty{display:none}
+:root[data-locked],:root[data-locked] body{height:auto;min-height:100%;overflow:auto}
