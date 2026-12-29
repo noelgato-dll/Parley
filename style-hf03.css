@@ -1,0 +1,173 @@
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color-scheme:dark;--bg:#171b20;--panel:#232a32;--edge:#47515d;--text:#e8eef7;--muted:#aeb8c5;--accent:#91bda4;--state-green:#79edb1;--state-red:#ff8792;--gap:8px;--field:#1c2229;--shadow:#00000015;--language-a:#91bda4;--language-b:#a8b9e1;--shell-width:640px}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f5f8;--panel:#fff;--edge:#aeb9c6;--text:#17202b;--muted:#4a5969;--accent:#367352;--state-green:#12673e;--state-red:#ac1938;--field:#f8fafc;--shadow:#1730490e;--language-a:#367352;--language-b:#48679e}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);width:100%;height:100%;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:var(--panel);border:1px solid var(--edge);border-radius:12px;cursor:pointer;padding:10px;touch-action:manipulation}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,.output:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+button:active:not(:disabled){filter:brightness(.88)}
+button:disabled{cursor:default;opacity:.46}
+button svg,.pair-symbol svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+small{color:var(--muted);font-size:.75rem}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(19px,5vw,25px);line-height:1.25;letter-spacing:.08em}
+h2{font-size:1.15rem}
+h3{font-size:.72rem;letter-spacing:.13em;color:var(--muted);margin-top:18px}
+#shell{
+ position:fixed;top:var(--vv-top,0px);left:calc(var(--vv-left,0px) + var(--vv-width,100vw) / 2);transform:translateX(-50%);
+ width:min(var(--vv-width,100vw),var(--shell-width));height:var(--vv-height,100dvh);max-height:var(--vv-height,100dvh);
+ display:flex;flex-direction:column;gap:var(--gap);
+ padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+ overflow:auto;overscroll-behavior:contain;
+}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0 0;flex:none}
+header small{display:block;font:11px/1.1 'Courier New',monospace;letter-spacing:1px}
+#status{font-size:11px;color:var(--muted);text-align:right;max-width:135px}
+#status.ready{color:var(--accent)}#status.error{color:var(--state-red)}
+.pair-indicator{font-size:12px;line-height:1.4;color:var(--muted);text-align:center;padding:4px 0 6px;flex:none;letter-spacing:.02em}
+.text-grid{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));grid-template-columns:minmax(0,1fr);gap:var(--gap);flex:1 1 auto;min-height:190px}
+.text-panel{border:1px solid var(--edge);border-radius:12px;background:var(--panel);box-shadow:0 2px 8px var(--shadow);overflow:hidden;min-height:0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"head head" "body body" "tools tools"}
+.panel-head{grid-area:head;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 13px 3px;min-width:0}
+.panel-head h2,.language span{font-size:10px;font-weight:650;letter-spacing:.13em;color:var(--muted);white-space:nowrap}
+.counter{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.text-panel textarea,.output{grid-area:body;border:none;resize:none;background:transparent;display:block;width:100%;height:100%;min-height:0;min-width:0;padding:11px 13px;color:var(--text);font-size:17px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.text-panel textarea{appearance:none;border-radius:0;outline:none}
+.text-panel:focus-within{border-color:var(--accent)}
+.text-panel textarea::placeholder,.placeholder{color:var(--muted);opacity:.8}
+.panel-toolbar{grid-area:tools;min-height:44px;padding:3px 7px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid color-mix(in srgb,var(--edge),transparent 54%)}
+.small-action{display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;border-radius:7px;padding:7px 8px;font-size:12px;color:var(--muted);min-height:36px}
+.small-action svg{width:19px;height:19px}
+.output-panel[data-stale] .output{opacity:.61}
+.output-panel[data-stale] #direction{color:var(--accent)}
+footer{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:var(--gap);flex:none}
+footer button{height:44px;padding:7px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:600}
+.primary{background:color-mix(in srgb,var(--panel) 90%,var(--accent));border-color:var(--accent);color:var(--accent)}
+footer button svg{width:22px;height:22px}
+#done{display:none}
+#notice{font-size:11px;text-align:center;color:var(--muted);line-height:1.35;flex:none}
+#notice:empty{display:none}
+#notice.warn{color:var(--state-red)}
+.progress-wrap{padding:2px 0;display:grid;gap:4px;flex:none}
+.progress-wrap progress{width:100%;height:4px;accent-color:var(--accent)}
+.progress-wrap small{text-align:center}
+.review{border:1px solid var(--edge);background:var(--panel);border-radius:12px;padding:8px 12px;font-size:12px;flex:none;min-height:32px}
+.review summary{cursor:pointer;color:var(--muted)}
+.review summary.warning{color:var(--state-red)}
+#segments{display:grid;gap:6px;margin-top:8px;max-height:min(20dvh,190px);overflow:auto;overscroll-behavior:contain}
+.segment{display:grid;grid-template-columns:minmax(0,1fr) 115px;gap:8px;align-items:center;padding:6px 0 6px 8px;border-top:1px solid var(--edge);border-left:2px solid var(--edge)}
+.segment[data-slot="a"]{border-left-color:var(--language-a)}.segment[data-slot="b"]{border-left-color:var(--language-b)}
+.segment[data-slot="a"] select{color:var(--language-a)}.segment[data-slot="b"] select{color:var(--language-b)}
+.segment span{overflow-wrap:anywhere}.segment select{max-width:100%;font-size:16px;padding:6px;border:1px solid var(--edge);border-radius:7px;background:var(--field)}
+.segment-label{min-width:0;display:grid;gap:3px}.segment-evidence{color:var(--muted);font-size:10px;line-height:1.3;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+dialog{background:var(--bg);color:var(--text);border:1px solid var(--edge);border-radius:17px;padding:18px;width:min(92vw,430px);max-height:calc(min(90dvh,var(--vv-height,100dvh)) - 12px);overflow:auto;overscroll-behavior:contain;box-shadow:0 16px 70px #0006}
+dialog::backdrop{background:#0008}
+dialog p{font-size:13px;line-height:1.5;margin:8px 0}
+dialog .help{color:var(--muted);font-size:11px}
+dialog a{color:var(--accent)}
+.dialoghead{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-18px;z-index:1;background:var(--bg);padding:5px 0 9px}
+.dialoghead button{width:44px;height:44px;margin:0;padding:7px;display:grid;place-items:center}
+.language-row{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);align-items:center;gap:6px;margin-top:9px}
+.language{min-width:0;border:1px solid var(--edge);border-radius:10px;background:var(--panel);padding:8px 10px;display:flex;flex-direction:column;gap:3px}
+.language select{border:0;background:transparent;outline-offset:1px;padding:2px 0;width:100%;min-width:0;font-size:16px;font-weight:600;cursor:pointer}
+.pair-symbol{display:grid;place-items:center;color:var(--accent)}.pair-symbol svg{width:20px;height:20px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:13px}
+.setting-row select{border:1px solid var(--edge);border-radius:9px;background:var(--panel);padding:9px;min-width:126px;font-size:16px}
+.setting-row input{accent-color:var(--accent);width:22px;height:22px}
+.full{width:100%;margin-top:7px;min-height:43px;font-size:13px}
+#packList{display:grid;gap:7px;margin-top:12px}
+.pack-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 8px;padding:10px;border:1px solid var(--edge);border-radius:10px;background:var(--panel);font-size:12px}
+.pack-entry small{color:var(--muted);font-size:11px;text-align:right}
+.pack-actions{display:flex;gap:6px;grid-column:1/-1}
+.pack-actions button{flex:1;min-height:38px;padding:7px;font-size:12px;border-radius:8px}
+#selectedPair{margin-bottom:5px}
+#packMessage.warn{color:var(--state-red)}
+/* Wider screens keep both fields side by side. For a compact landscape
+   keyboard viewport the same layout is enabled at 570 CSS pixels. */
+@media(min-width:760px){:root{--shell-width:1050px}.text-grid{grid-template-rows:minmax(0,1fr);grid-template-columns:repeat(2,minmax(0,1fr))}}
+:root[data-wide]{--shell-width:1050px}
+:root[data-wide] .text-grid{grid-template-rows:minmax(0,1fr);grid-template-columns:repeat(2,minmax(0,1fr));min-height:96px}
+/* Keyboard-open mode: give the visible area to the two editable/readable
+   scroll regions. Move toolbar icons into each heading, and restore all
+   secondary controls as soon as the soft keyboard dismisses. */
+:root[data-compact] #shell{--gap:5px;padding:max(5px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 5px max(8px,env(safe-area-inset-left))}
+:root[data-compact] header{display:none}
+:root[data-compact] .pair-indicator{font-size:12px;padding:1px 0 2px;line-height:1.2}
+:root[data-compact] .text-grid{min-height:128px}
+:root[data-compact][data-wide] .text-grid{min-height:66px}
+:root[data-compact] .text-panel{grid-template-rows:auto minmax(0,1fr);grid-template-areas:"head tools" "body body";border-radius:9px}
+:root[data-compact] .panel-head{padding:0 0 0 9px;gap:5px}
+:root[data-compact] .panel-head h2{font-size:9px;letter-spacing:.08em}
+:root[data-compact] .counter{font-size:10px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+:root[data-compact] .panel-toolbar{min-height:32px;gap:0;border:0;padding:0 3px}
+:root[data-compact] .small-action{padding:5px;width:32px;min-height:32px}
+:root[data-compact] .small-action span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:root[data-compact] .small-action svg{width:17px;height:17px}
+:root[data-compact] .text-panel textarea,:root[data-compact] .output{padding:5px 9px 7px;font-size:16px;line-height:1.42}
+:root[data-compact] footer{gap:5px;grid-template-columns:minmax(0,1fr) 44px}
+:root[data-compact] footer button{height:36px;border-radius:9px;font-size:12px}
+:root[data-compact] #review{display:none!important}
+:root[data-compact] #notice{font-size:10px;line-height:1.25;max-height:26px;overflow:hidden}
+:root[data-compact] .progress-wrap{padding:0;gap:0}
+:root[data-compact] .progress-wrap small{display:none}
+:root[data-compact] .progress-wrap progress{height:3px}
+:root[data-keyboard] footer{grid-template-columns:minmax(0,1fr) 64px}
+:root[data-keyboard] #done{display:flex}
+:root[data-keyboard] #settings{display:none}
+:root[data-compact][data-wide] .counter{font-size:10px}
+@media(max-width:340px){:root[data-compact] .panel-head{gap:3px;padding-left:7px}:root[data-compact] .small-action{width:28px}}
+/* Extra-short portrait view: put translation/Done in the same horizontal
+   strip as the selected pair. This leaves more room for both text fields. */
+:root[data-cramped] #shell{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto auto;gap:4px}
+:root[data-cramped] .pair-indicator{grid-column:1;grid-row:1;align-self:center;text-align:left;min-height:16px;padding:0 2px}
+:root[data-cramped] footer{grid-column:2;grid-row:1;grid-template-columns:38px 48px;gap:4px}
+:root[data-cramped] footer button{height:32px}
+:root[data-cramped] #translate span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:root[data-cramped] .text-grid{grid-column:1/-1;grid-row:2;min-height:116px}
+:root[data-cramped] .text-panel textarea,:root[data-cramped] .output{padding:3px 9px}
+:root[data-cramped] .progress-wrap{grid-column:1/-1;grid-row:3}
+:root[data-cramped] #notice{grid-column:1/-1;grid-row:4;white-space:nowrap;text-overflow:ellipsis;max-height:14px}
+/* Fallback if system/browser accessibility zoom overrides the app zoom lock. */
+:root[data-zoomed],:root[data-zoomed] body{overflow:auto;height:auto;min-height:100%}
+:root[data-zoomed] #shell{position:relative;top:auto;left:auto;transform:none;width:min(100%,var(--shell-width));height:auto;min-height:100dvh;max-height:none;margin:auto;overflow:visible}
+:root[data-zoomed] .text-grid{min-height:380px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Stable: Copy is the only translation action. */
+.output-panel .panel-toolbar{justify-content:flex-end}
+.activation{min-height:100dvh;display:grid;place-items:center;padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));overflow:auto}
+.activation-card{width:min(100%,400px);padding:22px;background:var(--panel);border:1px solid var(--edge);border-radius:15px;display:grid;gap:13px;box-shadow:0 16px 70px var(--shadow)}
+.activation-card header{padding:0 0 9px;border-bottom:1px solid var(--edge)}
+.activation-card header h1{font-size:22px}
+.activation-mark{display:grid;place-items:center;color:var(--accent);padding:7px;border:1px solid var(--edge);border-radius:10px}
+.activation-mark svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.activation-card h2{font-size:16px;font-weight:650}
+.activation-card p{font-size:12px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+.activation-card p.warn{color:var(--state-red)}
+.activation-card form{display:grid;gap:10px}
+.activation-card form>label:first-child{font-size:12px;color:var(--muted);font-weight:600}
+.activation-card input[type=password]{min-width:0;width:100%;padding:11px 12px;border:1px solid var(--edge);border-radius:9px;background:var(--field);font-size:16px}
+.activation-card .remember-row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.activation-card .remember-row input{width:19px;height:19px;accent-color:var(--accent)}
+.activation-card button{min-height:43px;font-size:13px;font-weight:600}
+.activation-card #activationOffline:empty{display:none}
+:root[data-locked],:root[data-locked] body{height:auto;min-height:100%;overflow:auto}
+
+/* HF03: iOS translucent status bar can blur content just below the nominal
+   safe area. Give only the expanded handheld header extra clearance.
+   The keyboard-open/compact layout and desktop remain unchanged. */
+:root{--parley-safe-top:env(safe-area-inset-top,0px)}
+@media (any-pointer:coarse){
+ :root:not([data-compact]) #shell{
+  padding-top:max(12px,calc(var(--parley-safe-top) + 18px));
+ }
+}
+@media (display-mode:standalone) and (orientation:portrait) and (any-pointer:coarse),
+       (display-mode:fullscreen) and (orientation:portrait) and (any-pointer:coarse){
+ :root:not([data-compact]) #shell{
+  padding-top:max(64px,calc(var(--parley-safe-top) + 18px));
+ }
+}
+#shell header small{line-height:1.3;letter-spacing:.8px;margin-bottom:2px}
+/* Permit one-finger horizontal/vertical panning without page pinch zoom. */
+html,body{touch-action:pan-x pan-y}
