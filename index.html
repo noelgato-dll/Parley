@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="description" content="Private two-way text translation, entirely on your device.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-jmaMznh4RnZeuSQWbyKTXgNg+BF82bLoHVeHrUt2c64=' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
   <link rel="icon" href="./assets/favicon.png" type="image/png">
@@ -16,7 +16,7 @@
 </head>
 <body>
 <main id="shell" hidden inert>
-  <header><div><small>noelgato-dll / v1.0.0 STABLE</small><h1>PARLEY</h1></div><span id="status" role="status">Initializing</span></header>
+  <header><div><small>noelgato-dll / v1.0.0 STABLE HF01</small><h1>PARLEY</h1></div><span id="status" role="status">Initializing</span></header>
   <div id="pairIndicator" class="pair-indicator" aria-label="Selected languages" role="status">English ↔ Estonian</div>
   <div class="text-grid">
   <section class="text-panel input-panel" aria-labelledby="inputLabel">
@@ -59,7 +59,7 @@
   <div id="packList" aria-label="Language pack storage"></div>
   <p class="help">English–Estonian and English–Latvian packs are shared by all pairs. Translation between Estonian and Latvian runs locally via English. iOS may reclaim offline storage.</p>
   <h3>APPLICATION</h3>
-  <p>PARLEY / v1.0.0 STABLE</p>
+  <p>PARLEY / v1.0.0 STABLE HF01</p>
   <p id="activationState" class="help">Activated</p>
   <button id="forgetActivation" class="full" type="button" disabled>Lock &amp; forget activation</button>
   <p class="help">Experimental offline contextual translation. Review uncertain text before use.</p>
@@ -68,7 +68,7 @@
 <noscript>PARLEY requires JavaScript and WebAssembly.</noscript>
 <section id="activation" class="activation" aria-labelledby="activationTitle">
   <div class="activation-card">
-    <header><div><small>noelgato-dll / v1.0.0 STABLE</small><h1>PARLEY</h1></div><span class="activation-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v3"/></svg></span></header>
+    <header><div><small>noelgato-dll / v1.0.0 STABLE HF01</small><h1>PARLEY</h1></div><span class="activation-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v3"/></svg></span></header>
     <h2 id="activationTitle">Activate PARLEY</h2>
     <p id="activationMessage" role="status" aria-live="polite">Preparing activation…</p>
     <form id="activationForm" hidden>
@@ -78,9 +78,10 @@
       <button id="activateButton" type="submit" class="primary">Activate</button>
     </form>
     <button id="activationRetry" type="button" hidden>Reload PARLEY</button>
+    <button id="activationRecover" type="button" hidden>Repair PARLEY startup</button>
     <p id="activationOffline" class="help"></p>
   </div>
 </section>
-<script type="module" src="./activate-v1.0.0-stable.mjs"></script>
+<script type="module" src="./activate-v1.0.0-stable-hf01.mjs"></script>
 </body>
 </html>
